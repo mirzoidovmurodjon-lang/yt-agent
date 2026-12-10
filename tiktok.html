@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YouTube Agent — TikTok ulash</title>
+<style>
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:560px;margin:40px auto;padding:0 20px;line-height:1.5;color:#1a1a1a}
+  .ok{color:#127a3a} .err{color:#c4302b}
+  textarea{width:100%;height:110px;font-size:13px;padding:8px;border:1px solid #ccc;border-radius:8px}
+  button{margin-top:12px;width:100%;padding:14px;font-size:17px;border:0;border-radius:10px;background:#fe2c55;color:#fff}
+</style>
+</head>
+<body>
+<h2 id="h">TikTok akkaunt ulanmoqda…</h2>
+<p id="p"></p>
+<textarea id="t" readonly></textarea>
+<button id="b">📋 Nusxalash</button>
+<p style="color:#666;font-size:14px">Nusxalangan havolani Telegram'dagi botga yuboring.<br>Copy this link and send it to the Telegram bot.</p>
+<script>
+  var url = location.href, q = new URLSearchParams(location.search);
+  var t = document.getElementById('t'); t.value = url;
+  if (q.get('code')) {
+    document.getElementById('h').textContent = '✅ Ruxsat berildi';
+    document.getElementById('h').className = 'ok';
+    document.getElementById('p').textContent = 'Endi pastdagi tugmani bosing va havolani botga yuboring.';
+  } else if (q.get('error')) {
+    document.getElementById('h').textContent = '❌ Ruxsat berilmadi';
+    document.getElementById('h').className = 'err';
+    document.getElementById('p').textContent = (q.get('error_description') || q.get('error')) + ' — botda /ulash ni qaytadan boshlang.';
+  } else {
+    document.getElementById('h').textContent = 'YouTube Agent';
+    document.getElementById('p').textContent = 'Bu sahifa TikTok ruxsatidan keyin ochiladi.';
+  }
+  document.getElementById('b').onclick = function () {
+    t.select();
+    (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).catch(function(){ document.execCommand('copy'); });
+    this.textContent = '✅ Nusxalandi';
+  };
+</script>
+</body>
+</html>
